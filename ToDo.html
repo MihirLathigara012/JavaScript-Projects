@@ -3,37 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To Do List</title>
-
-    <style>
-        body {
-            font-family: Arial;
-        }
-
-        li {
-            margin: 8px 0;
-        }
-
-        button {
-            margin-left: 10px;
-            cursor: pointer;
-        }
-
-        input {
-            padding: 5px;
-        }
-    </style>
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="ToDo.css">
+    <script src="Todo.js" defer></script>
 </head>
 <body>
+    <main class="app">
+        <header class="page-header">
+            <p class="eyebrow">DAILY PLANNER</p>
+            <h1>My To-Do List</h1>
+            <p class="subtitle">A simple place to keep track of your tasks.</p>
+        </header>
 
-    <h1>To Do List</h1>
+        <form id="taskForm" class="task-form">
+            <label class="sr-only" for="taskInput">New task</label>
+            <input id="taskInput" type="text" placeholder="What needs to be done?" maxlength="120" required>
+            <button type="submit">Add task</button>
+        </form>
 
-    <input type="text" id="taskInput" placeholder="Enter task">
-    <button id="addBtn">Add</button>
-
-    <ul type="none" id="taskList"></ul>
-
-    <script src="Todo.js"></script>
-
+        <section class="list-panel" aria-label="Tasks">
+            <div class="list-heading">
+                <h2>Your tasks</h2>
+                <span id="taskCount">0 tasks</span>
+            </div>
+            <ul id="taskList"></ul>
+            <p id="emptyMessage" class="empty-message">No tasks yet. Add one to get started.</p>
+        </section>
+    </main>
 </body>
 </html>
