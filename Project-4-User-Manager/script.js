@@ -13,10 +13,11 @@ const userManager = {
     users: [],
 
     init: function () {
-        const savedUsers = JSON.parse(localStorage.getItem("users"));
-
-        if (Array.isArray(savedUsers)) {
-            this.users = savedUsers;
+        try {
+            const savedUsers = JSON.parse(localStorage.getItem("users"));
+            this.users = Array.isArray(savedUsers) ? savedUsers : [];
+        } catch {
+            this.users = [];
         }
 
         form.addEventListener("submit", this.addUser.bind(this));
@@ -49,23 +50,24 @@ const userManager = {
             return;
         }
 
-        const newUser = {
+        this.users.push({
             id: Date.now().toString(),
             username: name,
             role: role,
             photo: photo,
             bio: bio
-        };
+        });
 
-        this.users.push(newUser);
         this.saveUsers();
         form.reset();
         statusMessage.textContent = "User added.";
         this.renderUi();
     },
 
-    removeUser: function (id) {
-        this.users = this.users.filter(user => user.id !== id);
+    removeUser: function (index) {
+        if (index < 0 || index >= this.users.length) return;
+
+        this.users.splice(index, 1);
         this.saveUsers();
         this.renderUi();
     },
@@ -74,24 +76,31 @@ const userManager = {
         const button = event.target.closest(".delete-btn");
         if (!button) return;
 
-        this.removeUser(button.dataset.id);
+        this.removeUser(Number(button.dataset.index));
     },
 
     saveUsers: function () {
-        localStorage.setItem("users", JSON.stringify(this.users));
+        try {
+            localStorage.setItem("users", JSON.stringify(this.users));
+            statusMessage.textContent = "Changes saved.";
+        } catch {
+            statusMessage.textContent = "Could not save changes in this browser.";
+        }
     },
 
     renderUi: function () {
         const searchText = searchInput.value.trim().toLowerCase();
 
-        const filteredUsers = this.users.filter(user => {
-            return user.username.toLowerCase().includes(searchText) ||
-                user.role.toLowerCase().includes(searchText);
-        });
+        const filteredUsers = this.users
+            .map((user, index) => ({ user, index }))
+            .filter(({ user }) => {
+                return user.username.toLowerCase().includes(searchText) ||
+                    user.role.toLowerCase().includes(searchText);
+            });
 
         usersContainer.replaceChildren();
 
-        filteredUsers.forEach(user => {
+        filteredUsers.forEach(({ user, index }) => {
             const card = document.createElement("article");
             card.className = "user-card";
 
@@ -120,7 +129,7 @@ const userManager = {
             const deleteButton = document.createElement("button");
             deleteButton.type = "button";
             deleteButton.className = "delete-btn";
-            deleteButton.dataset.id = user.id;
+            deleteButton.dataset.index = index;
             deleteButton.textContent = "Remove";
 
             actions.append(deleteButton);
