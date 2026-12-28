@@ -105,45 +105,49 @@ const searchInput = document.querySelector("#searchInput");
 const cardContainer = document.querySelector("#cardContainer");
 
 function showUsers(list) {
-    cardContainer.innerHTML = "";
+    cardContainer.replaceChildren();
 
     if (list.length === 0) {
-        cardContainer.textContent = "No user found";
+        const message = document.createElement("p");
+        message.className = "no-results";
+        message.textContent = "No user found";
+        cardContainer.append(message);
         return;
     }
 
-    list.forEach((user) => {
-        const card = document.createElement("div");
-        card.classList.add("card");
+    list.forEach(user => {
+        const card = document.createElement("article");
+        card.className = "user-card";
 
-        const img = document.createElement("img");
-        img.src = user.photo;
-        img.alt = user.name;
+        const image = document.createElement("img");
+        image.src = user.photo;
+        image.alt = user.name;
+        image.loading = "lazy";
+        image.addEventListener("error", () => {
+            image.src = "https://placehold.co/120x120/e8edf4/64748b?text=User";
+        }, { once: true });
 
-        const content = document.createElement("div");
+        const details = document.createElement("div");
+        const name = document.createElement("h2");
+        name.textContent = user.name;
 
-        const heading = document.createElement("h3");
-        heading.textContent = user.name;
+        const bio = document.createElement("p");
+        bio.textContent = user.bio;
 
-        const paragraph = document.createElement("p");
-        paragraph.textContent = user.bio;
-
-        content.appendChild(heading);
-        content.appendChild(paragraph);
-        card.appendChild(img);
-        card.appendChild(content);
-        cardContainer.appendChild(card);
+        details.append(name, bio);
+        card.append(image, details);
+        cardContainer.append(card);
     });
 }
 
 searchInput.addEventListener("input", () => {
-    const searchValue = searchInput.value.toLowerCase();
+    const searchText = searchInput.value.trim().toLowerCase();
 
-    const filteredUsers = users.filter((user) => {
-        return user.name.toLowerCase().includes(searchValue);
-    });
+    const matchingUsers = users.filter(user =>
+        user.name.toLowerCase().includes(searchText)
+    );
 
-    showUsers(filteredUsers);
+    showUsers(matchingUsers);
 });
 
 showUsers(users);
