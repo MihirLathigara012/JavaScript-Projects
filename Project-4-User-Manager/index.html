@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>User Manager | Project 4</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#">UM<span>.</span></a><span class="project-tag">JAVASCRIPT PROJECT 04</span></header>
+<main class="container">
+<section class="intro"><p class="eyebrow">PEOPLE DIRECTORY</p><h1>Manage your <span>people.</span></h1><p class="sub">Add, browse and manage user profiles. Your directory is saved automatically on this device.</p></section>
+<section class="workspace">
+<aside class="panel form-panel">
+<div class="panel-heading"><div><p class="eyebrow">NEW PROFILE</p><h2>Add a user</h2></div><span class="plus-icon">＋</span></div>
+<form id="user-form">
+<label for="name">Full name</label><input id="name" name="name" placeholder="e.g. Alex Morgan" required maxlength="60">
+<label for="role">Role / profession</label><input id="role" name="role" placeholder="e.g. Product Designer" required maxlength="60">
+<label for="photo">Photo URL</label><input id="photo" name="photo" type="url" placeholder="https://example.com/photo.jpg" required>
+<label for="bio">Short bio</label><textarea id="bio" name="bio" rows="4" placeholder="A few words about this person..." required maxlength="240"></textarea>
+<button class="primary-btn" type="submit">Add to directory <span>↗</span></button>
+<p class="form-note" id="form-status" aria-live="polite">All fields are required.</p>
+</form>
+</aside>
+<section class="directory">
+<div class="directory-head"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Directory <span id="user-count">0</span></h2></div><input id="search" class="search" type="search" placeholder="Search users..." aria-label="Search users"></div>
+<div id="users" class="users" aria-live="polite"></div>
+<div id="empty-state" class="empty-state"><div class="empty-icon">◎</div><h3>No users yet</h3><p>Add your first profile using the form.</p></div>
+</section>
+</section>
+<footer>Built with JavaScript · Object methods · bind(this) · localStorage</footer>
+</main>
+</body></html>
