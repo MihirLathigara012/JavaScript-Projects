@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; padding:40px 18px; background:#f3f5f8; color:#202938; font-family:Arial,sans-serif; }
+.app { width:min(100%,620px); margin:40px auto; }
+.page-header { margin-bottom:28px; }
+.eyebrow { margin:0 0 9px; color:#64748b; font-size:11px; font-weight:700; letter-spacing:1.8px; }
+h1 { margin:0; font-size:clamp(32px,6vw,42px); }
+.subtitle { margin:10px 0 0; color:#64748b; line-height:1.5; }
+.task-form { display:flex; gap:10px; padding:14px; border:1px solid #e1e6ed; border-radius:12px; background:white; }
+.task-form input { flex:1; min-width:0; padding:11px 12px; border:1px solid #d8dee8; border-radius:8px; font:inherit; }
+button { padding:11px 17px; border:0; border-radius:8px; background:#315fce; color:white; font:inherit; font-weight:600; cursor:pointer; }
+button:hover { background:#244da9; }
+.list-panel { margin-top:20px; padding:22px; border:1px solid #e1e6ed; border-radius:12px; background:white; }
+.list-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.list-heading h2 { margin:0; font-size:18px; }
+#taskCount { color:#64748b; font-size:13px; }
+#taskList { display:grid; gap:10px; margin:18px 0 0; padding:0; list-style:none; }
+.task-item { display:flex; align-items:center; gap:10px; padding:12px; border:1px solid #e8ecf1; border-radius:9px; }
+.task-item span { flex:1; overflow-wrap:anywhere; }
+.task-item.completed span { color:#8792a2; text-decoration:line-through; }
+.task-item input { width:16px; height:16px; accent-color:#315fce; }
+.delete-btn { padding:7px 10px; background:#fcebec; color:#b42332; font-size:12px; }
+.delete-btn:hover { background:#f8dadd; }
+.empty-message { margin:24px 0 4px; color:#8792a2; font-size:14px; text-align:center; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+@media(max-width:480px) { body{padding:24px 14px}.app{margin:18px auto}.task-form{flex-direction:column}.task-form button{width:100%}.list-panel{padding:16px} }
