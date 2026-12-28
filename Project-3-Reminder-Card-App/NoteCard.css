@@ -70,3 +70,17 @@ legend { margin-bottom: 10px; }
   .toolbar { align-items: flex-start; flex-direction: column; margin-top: 28px; }
   .form-panel { padding: 21px; }
 }
+
+.delete-card {
+    padding: 8px 13px;
+    border: 0;
+    border-radius: 999px;
+    background: #fce8e5;
+    color: #a43d2f;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.delete-card:hover {
+    background: #f8d8d3;
+}
